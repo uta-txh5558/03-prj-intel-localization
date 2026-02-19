@@ -1,0 +1,192 @@
+/* Intel Branding & Aesthetic Design */
+:root {
+  --intel-blue: #0071C5;
+  --intel-dark: #00427A;
+  --intel-bright: #00C7FD;
+  --bg-color: #F8FAFC;
+  --card-bg: #FFFFFF;
+  --text-primary: #1C2B33;
+  --text-secondary: #546670;
+}
+
+/* General Reset & Typography */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+}
+
+/* Header Styling - Modern Gradient */
+header {
+  background: linear-gradient(135deg, var(--intel-blue) 0%, var(--intel-dark) 100%);
+  color: white;
+  padding: 60px 20px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Polished Logo Resize */
+header img {
+  width: 140px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  letter-spacing: -0.5px;
+  font-weight: 700;
+}
+
+header p {
+  max-width: 700px;
+  margin: 15px auto 0;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Timeline Section Layout */
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 40px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Modern Card Styling with Width and Image focus */
+section > div {
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.04);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hover State - Elevation & Brand Border */
+section > div:hover {
+  transform: translateY(-8px);
+  /* Enhanced shadow with a bit more depth and the brand color */
+  box-shadow: 0 20px 40px rgba(0, 113, 197, 0.15);
+  border-color: var(--intel-blue);
+}
+
+/* Year Heading - Bold Intel Style */
+section h2 {
+  color: var(--intel-blue);
+  margin: 0 0 10px 0;
+  font-size: 2rem;
+  font-weight: 800;
+  border-bottom: 4px solid var(--intel-bright);
+  display: inline-block;
+  /* Smooth color transition for the underline */
+  transition: border-bottom-color 0.4s ease;
+}
+
+/* Change the underline color when the card is hovered */
+section > div:hover h2 {
+  border-bottom-color: var(--intel-blue);
+}
+
+/* Milestone Title */
+section h3 {
+  margin: 5px 0 15px 0;
+  font-size: 1.3rem;
+  color: var(--intel-dark);
+}
+
+/* Wide Pictures */
+section > div img {
+  width: 100%; /* Spans the full width of the card */
+  height: 250px; /* Adjusted height for wide look */
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  /* Added a smooth transition for the image */
+  transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Subtle zoom effect on the image when the card is hovered */
+section > div:hover img {
+  transform: scale(1.03);
+}
+
+/* Mobile View: Details are always visible since hover doesn't exist on touch screens */
+section > div p {
+  max-height: 1000px;
+  opacity: 1;
+  margin-top: 15px;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  transition: all 0.5s ease-in-out;
+}
+
+/* Desktop View: Keep the smooth hover reveal effect */
+@media (min-width: 1024px) {
+  section > div p {
+    max-height: 0;
+    opacity: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  section > div:hover p {
+    max-height: 500px;
+    opacity: 1;
+    margin-top: 15px;
+  }
+}
+
+/* Scroll Hint */
+body > p {
+  text-align: center;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin: 20px 0 60px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* Desktop Horizontal Scroll with More Obvious Scroll Snap */
+@media (min-width: 1024px) {
+  section {
+    flex-direction: row;
+    overflow-x: auto;
+    padding: 60px 50px;
+    align-items: flex-start;
+    gap: 40px; /* Increased gap between cards */
+    scrollbar-width: thin;
+    scrollbar-color: var(--intel-blue) transparent;
+    
+    /* Scroll Snap Support */
+    scroll-snap-type: x mandatory; /* Strongest snapping possible */
+    scroll-behavior: smooth;
+    scroll-padding: 0 50px; /* Align snap to the container's edge */
+  }
+
+  section::-webkit-scrollbar { height: 8px; }
+  section::-webkit-scrollbar-thumb { background: var(--intel-blue); border-radius: 20px; }
+
+  section > div {
+    flex: 0 0 650px; /* Even wider for more impact */
+    min-height: 520px;
+    
+    /* Scroll Snap Alignment */
+    scroll-snap-align: start; /* Snaps to the left edge making it clear where the card starts */
+    scroll-snap-stop: always; /* Forces the scroll to stop at each card, prevents skipping */
+  }
+}
+
